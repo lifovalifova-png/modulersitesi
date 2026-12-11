@@ -1,5 +1,6 @@
 // UYARI: Bu bileşenin head çıktısı scripts/prerender-blog.ts tarafından elle taklit edilir — burada değişiklik yaparsan orayı da güncelle.
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 
 const BASE_URL      = 'https://www.modulerpazar.com';
 const DEFAULT_TITLE = "ModülerPazar — Türkiye'nin Modüler Yapı Pazaryeri";
@@ -20,8 +21,10 @@ export interface SEOMetaProps {
 export default function SEOMeta({ title, description, image, url, type = 'website' }: SEOMetaProps) {
   const fullTitle = title.includes('ModülerPazar') ? title : `${title} | ModülerPazar`;
   const ogImage   = image || DEFAULT_IMAGE;
-  const ogUrl     = url ? `${BASE_URL}${url}` : BASE_URL;
-  const canonical = url ? `${BASE_URL}${url}` : BASE_URL;
+  // url verilmezse ana sayfaya DEĞİL, bulunulan sayfanın kendi yoluna işaret et
+  const { pathname } = useLocation();
+  const canonical = `${BASE_URL}${url ?? pathname}`;
+  const ogUrl     = canonical;
 
   return (
     <Helmet defaultTitle={DEFAULT_TITLE} titleTemplate="%s">
