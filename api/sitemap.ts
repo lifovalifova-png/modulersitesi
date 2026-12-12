@@ -95,6 +95,9 @@ const STATIC_PAGES = [
   { loc: '/kullanim-kosullari', changefreq: 'yearly',  priority: '0.3' },
 ];
 
+// UYARI: src/data/blogPosts.ts içindeki BLOG_POSTS slug'larıyla BİREBİR aynı olmalı.
+// Orada olmayan bir slug "Bu blog yazısı bulunamadı" sayfasına düşer; orada olup
+// burada olmayan yazı Google'a hiç bildirilmez. Yeni yazı eklerken burayı da güncelle.
 const BLOG_SLUGS = [
   'prefabrik-ev-nedir-2025-fiyatlari',
   'celik-yapi-mi-prefabrik-mi-karsilastirma',
@@ -104,10 +107,11 @@ const BLOG_SLUGS = [
   'moduler-yapilarda-dask-ve-sigorta',
   'prefabrik-ev-izinleri-ruhsat-surecleri',
   'ahsap-celik-yapi-karsilastirmasi',
-  'moduler-yapi-sektorunde-surdurulebilirlik',
-  'prefabrik-evlerde-enerji-verimliligi',
-  'moduler-yapilarda-deprem-guvenligi',
+  'prefabrik-ev-kredisi-nasil-alinir',
+  'depreme-dayanikli-moduler-yapilar',
+  '100-m2-prefabrik-ev-maliyeti-2026',
   'modulerpazar-nasil-kullanilir-rehber',
+  'prefabrik-evlerde-125-cm-aks-sistemi',
 ];
 
 function urlEntry(loc: string, changefreq: string, priority: string, lastmod = TODAY) {
