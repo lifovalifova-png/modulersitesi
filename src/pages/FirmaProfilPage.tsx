@@ -139,7 +139,9 @@ function StarPicker({ value, onChange }: { value: number; onChange: (n: number) 
 
 /* ── Ana bileşen ─────────────────────────────────────────────── */
 export default function FirmaProfilPage() {
-  const { id } = useParams<{ id: string }>();
+  // /firma/:id ve /firmalar/:firmaId aynı sayfayı açar; ikisini de oku
+  const { id: idParam, firmaId } = useParams<{ id?: string; firmaId?: string }>();
+  const id = idParam ?? firmaId;
   const { currentUser } = useAuth();
   const { flags } = useFeatureFlags();
   const { t } = useLanguage();

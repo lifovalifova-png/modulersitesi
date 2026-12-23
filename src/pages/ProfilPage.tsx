@@ -742,7 +742,7 @@ export default function ProfilPage() {
   /* ── Render ───────────────────────────────────────────────── */
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <SEOMeta title="Profilim" description="Hesap bilgilerinizi yönetin." url="/profil" />
+      <SEOMeta noindex title="Profilim" description="Hesap bilgilerinizi yönetin." url="/profil" />
       <Header />
 
       <main className="flex-1">

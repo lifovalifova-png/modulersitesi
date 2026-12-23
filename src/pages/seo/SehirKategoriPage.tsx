@@ -7,9 +7,17 @@ import { SEO_CITIES, SEO_CATEGORIES } from '@/data/seo-pages';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SEOMeta from '@/components/SEOMeta';
+import NotFoundPage from '@/pages/NotFoundPage';
 
 interface FirmaRow { id: string; name: string; city?: string; sehir?: string; category?: string; kategoriler?: string[]; tanitimMetni?: string }
 interface IlanRow  { id: string; baslik: string; fiyat?: number; gorseller?: string[]; firmaAdi?: string }
+
+/** SEO kategori slug'ı → gerçek /kategori/:slug sayfası */
+const BREADCRUMB_KATEGORI: Record<string, string> = {
+  'prefabrik-ev': 'prefabrik',
+  'konteyner-ev': 'yasam-konteynerleri',
+  'tiny-house':   'tiny-house',
+};
 
 export default function SehirKategoriPage() {
   const { kategori, sehir } = useParams<{ kategori: string; sehir: string }>();
@@ -53,7 +61,8 @@ export default function SehirKategoriPage() {
   }, [cityData, categoryData]);
 
   if (!cityData || !categoryData) {
-    return <div className="p-8">Sayfa bulunamadı.</div>;
+    // /:kategori/:sehir her iki parçalı adresi yakalar; tanımsız kombinasyon gerçek 404 sayfasına düşsün
+    return <NotFoundPage />;
   }
 
   const pageTitle = `${cityData.name} ${categoryData.name} - Onaylı Üreticiler ve Fiyatlar`;
@@ -65,13 +74,14 @@ export default function SehirKategoriPage() {
     '@type': 'CollectionPage',
     name: pageTitle,
     description: pageDesc,
-    url: `https://modulerpazar.com${pageUrl}`,
+    url: `https://www.modulerpazar.com${pageUrl}`,
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: 'https://modulerpazar.com/' },
-        { '@type': 'ListItem', position: 2, name: categoryData.name, item: `https://modulerpazar.com/${categoryData.slug}` },
-        { '@type': 'ListItem', position: 3, name: cityData.name, item: `https://modulerpazar.com${pageUrl}` },
+        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: 'https://www.modulerpazar.com/' },
+        // /prefabrik-ev gibi tek parçalı bir sayfa yok; ara basamak gerçek kategori sayfasına gider
+        { '@type': 'ListItem', position: 2, name: categoryData.name, item: `https://www.modulerpazar.com/kategori/${BREADCRUMB_KATEGORI[categoryData.slug] ?? 'prefabrik'}` },
+        { '@type': 'ListItem', position: 3, name: cityData.name, item: `https://www.modulerpazar.com${pageUrl}` },
       ],
     },
   };

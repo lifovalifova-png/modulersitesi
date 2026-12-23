@@ -211,7 +211,7 @@ export default function TalepDetayPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <SEOMeta
+      <SEOMeta noindex
         title="Talep Detayı"
         description="Modüler yapı talep detayları ve teklifler."
         url={`/talep/${talepId}`}

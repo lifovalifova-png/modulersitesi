@@ -100,7 +100,7 @@ export default function HaberDetayPage() {
   if (notFound || !haber) {
     return (
       <div className="flex flex-col min-h-screen">
-        <SEOMeta title={`${t('haber.bulunamadi')} — ModülerPazar`} description="" />
+        <SEOMeta noindex title={`${t('haber.bulunamadi')} — ModülerPazar`} description="" />
         <Header />
         <main className="flex-1 flex flex-col items-center justify-center bg-gray-50 px-4 text-center">
           <Newspaper className="w-16 h-16 text-gray-300 mb-4" />

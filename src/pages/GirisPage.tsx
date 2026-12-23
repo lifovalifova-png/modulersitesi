@@ -86,7 +86,7 @@ export default function GirisPage() {
 
   return (
     <>
-      <SEOMeta
+      <SEOMeta noindex
         title="Giriş Yap"
         description="ModülerPazar hesabınıza giriş yapın. Modüler yapı ilanlarını yönetin ve teklif alın."
         url="/giris"
