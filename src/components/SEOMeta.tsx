@@ -11,13 +11,15 @@ export interface SEOMetaProps {
   image?:      string;
   url?:        string;
   type?:       string;
+  /** true → arama motorlarına "dizine ekleme" de (giriş, profil, 404 gibi sayfalar) */
+  noindex?:    boolean;
 }
 
 /**
  * Sayfa başlığını, canonical link'i ve Open Graph / Twitter Card meta taglarını
  * react-helmet-async ile yönetir. Prerender sırasında HTML'e statik olarak yazılır.
  */
-export default function SEOMeta({ title, description, image, url, type = 'website' }: SEOMetaProps) {
+export default function SEOMeta({ title, description, image, url, type = 'website', noindex = false }: SEOMetaProps) {
   const fullTitle = title.includes('ModülerPazar') ? title : `${title} | ModülerPazar`;
   const ogImage   = image || DEFAULT_IMAGE;
   const ogUrl     = url ? `${BASE_URL}${url}` : BASE_URL;
@@ -28,6 +30,7 @@ export default function SEOMeta({ title, description, image, url, type = 'websit
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
+      {noindex && <meta name="robots" content="noindex, follow" />}
 
       {/* Open Graph */}
       <meta property="og:type"        content={type} />

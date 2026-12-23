@@ -31,7 +31,7 @@ export default function SifreSifirlaPage() {
 
   return (
     <>
-      <SEOMeta
+      <SEOMeta noindex
         title="Şifre Sıfırla"
         description="ModülerPazar hesabınızın şifresini sıfırlayın."
         url="/sifre-sifirla"

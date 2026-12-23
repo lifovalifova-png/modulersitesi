@@ -281,7 +281,7 @@ export default function IlanOlusturPage() {
   /* ── Render ───────────────────────────────────────────── */
   return (
     <>
-      <SEOMeta
+      <SEOMeta noindex
         title="Yeni İlan Ver — ModülerPazar"
         description="Modüler yapı ilanınızı yayınlayın. Onaylı firma görseli yükleyin, fiyat belirleyin."
         url="/ilan-olustur"

@@ -471,7 +471,7 @@ export default function FirmaPaneliPage() {
   /* ── Render ─────────────────────────────────────────────── */
   return (
     <div className="flex flex-col min-h-screen">
-      <SEOMeta
+      <SEOMeta noindex
         title="Firma Paneli"
         description="ModülerPazar firma paneli. İlanlarınızı, tekliflerinizi ve talepleri yönetin."
         url="/firma-paneli"

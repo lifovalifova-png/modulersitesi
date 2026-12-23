@@ -200,7 +200,7 @@ export default function KayitPage() {
 
   return (
     <>
-      <SEOMeta
+      <SEOMeta noindex
         title="Kayıt Ol"
         description="ModülerPazar'a ücretsiz kayıt olun. Modüler yapı ilanı verin veya alıcı olarak teklif alın."
         url="/kayit"

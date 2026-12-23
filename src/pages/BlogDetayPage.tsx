@@ -78,6 +78,7 @@ export default function BlogDetayPage() {
   if (!post) {
     return (
       <div className="flex flex-col min-h-screen">
+        <SEOMeta noindex title="Blog yazısı bulunamadı — ModülerPazar" description="Aradığınız blog yazısı bulunamadı." />
         <Header />
         <main className="flex-1 flex items-center justify-center text-center px-4">
           <div>

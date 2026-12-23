@@ -4865,7 +4865,7 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col">
-      <SEOMeta
+      <SEOMeta noindex
         title="Admin Dashboard"
         description="ModülerPazar yönetim paneli."
         url="/admin/dashboard"

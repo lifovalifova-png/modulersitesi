@@ -7,7 +7,7 @@ import SEOMeta from '../components/SEOMeta';
 export default function NotFoundPage() {
   return (
     <div className="flex flex-col min-h-screen">
-      <SEOMeta
+      <SEOMeta noindex
         title="Sayfa Bulunamadı — ModülerPazar"
         description="Aradığınız sayfa bulunamadı."
         url="/404"
